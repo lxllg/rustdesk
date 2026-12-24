@@ -546,7 +546,8 @@ class _FileManagerPageState extends State<FileManagerPage> {
                 controller: model.remoteController,
                 selectMode: selectMode,
               ),
-        bottomSheet: bottomSheet(),
+        // Eigene Anpassung: Leiste über der Android-Navigationsleiste halten.
+        bottomSheet: SafeArea(top: false, child: bottomSheet()!),
       ));
 
   Widget? bottomSheet() {
