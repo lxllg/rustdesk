@@ -28,6 +28,7 @@ import '../widgets/custom_scale_widget.dart';
 import '../widgets/edge_scroll_strip.dart';
 import 'lx_settings_page.dart';
 import '../widgets/lx_tweaks.dart';
+import '../widgets/lx_files.dart';
 
 final initText = '1' * 1024;
 
@@ -298,6 +299,7 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
     WakelockManager.disable(_uniqueKey);
     await keyboardSubscription.cancel();
     removeSharedStates(widget.id);
+    unawaited(LxFiles.afterRemoteClosed());
     // `on_voice_call_closed` should be called when the connection is ended.
     // The inner logic of `on_voice_call_closed` will check if the voice call is active.
     // Only one client is considered here for now.
@@ -766,6 +768,13 @@ class _RemotePageState extends State<RemotePage> with WidgetsBindingObserver {
           onPressed: _lxOpenSettings,
         ),
       if (show(LxPrefs.barConn)) _lxConnButton(),
+      if (show(LxPrefs.barFiles))
+        IconButton(
+          color: Colors.white,
+          tooltip: 'Dateien übertragen',
+          icon: const Icon(Icons.folder_copy_outlined),
+          onPressed: () => LxFiles.openFor(widget.id),
+        ),
       if (!isWeb && show(LxPrefs.barChat))
         futureBuilder(
             future: gFFI.invokeMethod("get_value", "KEY_IS_SUPPORT_VOICE_CALL"),

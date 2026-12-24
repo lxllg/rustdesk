@@ -113,6 +113,7 @@ class LxPrefs {
   static const barPrivacy = 'privacy';
   static const barSettings = 'settings';
   static const barConn = 'conn';
+  static const barFiles = 'files';
   static const barChat = 'chat';
   static const barMore = 'more';
 
@@ -126,6 +127,7 @@ class LxPrefs {
     barPrivacy,
     barSettings,
     barConn,
+    barFiles,
     barChat,
     barMore,
   ];
@@ -139,6 +141,7 @@ class LxPrefs {
     barPrivacy: 'PC-Bildschirm schwärzen (Ein/Aus)',
     barSettings: 'Eigene Anpassungen öffnen',
     barConn: 'Verbindungsart anzeigen (direkt / Umleitung)',
+    barFiles: 'Dateien übertragen',
     barChat: 'Chat / Sprachanruf',
     barMore: 'Weitere Aktionen',
   };
@@ -152,6 +155,7 @@ class LxPrefs {
     barPrivacy: Icons.desktop_access_disabled,
     barSettings: Icons.tune,
     barConn: Icons.swap_horiz,
+    barFiles: Icons.folder_copy_outlined,
     barChat: Icons.message,
     barMore: Icons.more_vert,
   };
@@ -164,6 +168,7 @@ class LxPrefs {
     barPrivacy: 'lx-bar-privacy',
     barSettings: 'lx-bar-settings',
     barConn: 'lx-bar-conn',
+    barFiles: 'lx-bar-files',
   };
 
   static Set<String> get enabledBarItems {
