@@ -547,7 +547,13 @@ class _FileManagerPageState extends State<FileManagerPage> {
                 selectMode: selectMode,
               ),
         // Eigene Anpassung: Leiste über der Android-Navigationsleiste halten.
-        bottomSheet: SafeArea(top: false, child: bottomSheet()!),
+        // Der Scaffold entfernt den unteren Abstand für das bottomSheet, darum
+        // wird er hier ausserhalb des Scaffolds gelesen.
+        bottomSheet: Padding(
+          padding: EdgeInsets.only(
+              bottom: MediaQuery.of(context).viewPadding.bottom),
+          child: bottomSheet(),
+        ),
       ));
 
   Widget? bottomSheet() {
