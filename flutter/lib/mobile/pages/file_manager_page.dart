@@ -11,6 +11,7 @@ import '../../common.dart';
 import '../../common/widgets/dialog.dart';
 import '../../consts.dart';
 import '../../utils/android_documents.dart';
+import '../widgets/lx_favorites.dart';
 
 class FileManagerPage extends StatefulWidget {
   FileManagerPage(
@@ -925,6 +926,7 @@ class _FileManagerViewState extends State<FileManagerView> {
           })),
           Row(
             children: [
+              LxFavoritesButton(controller: controller),
               IconButton(
                 icon: Icon(Icons.arrow_back),
                 onPressed: controller.goBack,
