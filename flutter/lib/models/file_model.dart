@@ -13,6 +13,7 @@ import 'package:flutter_hbb/web/dummy.dart'
 
 import '../consts.dart';
 import '../utils/android_documents.dart';
+import '../mobile/widgets/lx_favorites.dart' show LxStorage;
 import 'model.dart';
 import 'platform_model.dart';
 
@@ -436,6 +437,7 @@ class FileController {
 
     var savedDir = (await bind.sessionGetPeerOption(
         sessionId: sessionId, name: isLocal ? "local_dir" : "remote_dir"));
+    if (isAndroid && isLocal) savedDir = await LxStorage.startDir(this, savedDir);
     if (isAndroid && isLocal) await _restoreWorkspaceHome(savedDir);
     if (savedDir.isNotEmpty && !_isPathAllowed(savedDir)) {
       savedDir = options.value.home;

@@ -378,6 +378,22 @@ class MainActivity : FlutterActivity() {
                         result.success(true)
                     }
                 }
+                "lx_all_files" -> {
+                    val granted = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
+                        android.os.Environment.isExternalStorageManager()
+                    if (!granted && call.arguments == true &&
+                        Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                        try {
+                            startActivity(Intent(
+                                android.provider.Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION,
+                                Uri.parse("package:$packageName")))
+                        } catch (e: Exception) {
+                            startActivity(Intent(
+                                android.provider.Settings.ACTION_MANAGE_ALL_FILES_ACCESS_PERMISSION))
+                        }
+                    }
+                    result.success(granted)
+                }
                 "lx_session_keepalive" -> {
                     if (call.arguments == true) {
                         LxSessionService.start(this@MainActivity)

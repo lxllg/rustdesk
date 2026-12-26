@@ -363,6 +363,17 @@ class _FileManagerPageState extends State<FileManagerPage> {
                         ),
                       ),
                       PopupMenuItem(
+                        value: 'lx_downloads',
+                        child: Row(
+                          children: [
+                            Icon(Icons.download_outlined,
+                                color: Theme.of(context).iconTheme.color),
+                            SizedBox(width: 5),
+                            Text('Downloads'),
+                          ],
+                        ),
+                      ),
+                      PopupMenuItem(
                         value: 'choose_folder',
                         child: Row(
                           children: [
@@ -467,7 +478,9 @@ class _FileManagerPageState extends State<FileManagerPage> {
                   ];
                 },
                 onSelected: (v) {
-                  if (v == 'workspace' || v == 'choose_folder') {
+                  if (v == 'lx_downloads') {
+                    LxStorage.openDownloads(model.localController);
+                  } else if (v == 'workspace' || v == 'choose_folder') {
                     _changeLocalStorage(workspace: v == 'workspace');
                   } else if (v == "refresh") {
                     currentFileController.refresh();

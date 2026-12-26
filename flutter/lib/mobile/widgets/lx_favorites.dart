@@ -113,3 +113,40 @@ class LxFavoritesButton extends StatelessWidget {
     );
   }
 }
+
+/// Eigene Anpassung: Mit «Zugriff auf alle Dateien» startet die Handy-Seite
+/// der Dateiübertragung im Download-Ordner statt im RustDesk-Speicher.
+class LxStorage {
+  static const root = '/storage/emulated/0';
+  static const downloads = '$root/Download';
+
+  static Future<bool> _allFiles({bool request = false}) async {
+    try {
+      return await gFFI.invokeMethodWithResult<bool>('lx_all_files', request) ??
+          false;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Hook in FileController.onReady (Handy-Seite): liefert den Startordner.
+  static Future<String> startDir(FileController local, String savedDir) async {
+    if (!await _allFiles()) return savedDir;
+    local.homePath = root;
+    final usable = savedDir.startsWith(root) && !savedDir.startsWith('$root/Android/data');
+    return usable ? savedDir : downloads;
+  }
+
+  static Future<void> openDownloads(FileController local) async {
+    if (!await _allFiles(request: true)) {
+      showToast('Bitte «Zugriff auf alle Dateien» erlauben, dann nochmals wählen');
+      return;
+    }
+    local.homePath = root;
+    if (await local.openDirectory(downloads, isBack: true)) {
+      local.history.clear();
+    } else {
+      showToast('Download-Ordner nicht erreichbar');
+    }
+  }
+}
